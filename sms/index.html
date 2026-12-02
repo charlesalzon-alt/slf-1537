@@ -252,6 +252,10 @@
             <input id="offerId" name="offerId" value="MP-OFFER-8891" />
           </div>
           <div class="field">
+            <label for="phDossier">PriceHubble dossier id (optional)</label>
+            <input id="phDossier" name="ph_dossier_id" value="" placeholder="The dossier MoneyPark created with the Cockpit property" />
+          </div>
+          <div class="field">
             <label for="street">Street and number</label>
             <input id="street" name="property_street" value="Bahnhofstrasse 12" />
           </div>
@@ -527,7 +531,7 @@
         e.preventDefault();
         var wantDossier = mode() === 'new' || addDossier.checked;
         var payload = { reset: document.getElementById('reset').checked, variant: 'B' };
-        var DOSSIER = ['offerId', 'property_street', 'property_post_code', 'property_city',
+        var DOSSIER = ['offerId', 'ph_dossier_id', 'property_street', 'property_post_code', 'property_city',
                        'property_type', 'building_year', 'living_area', 'land_area', 'advisor_name',
                        'mortgage_start_date', 'mortgage_expiry_date', 'cockpit_link'];
         var PERSON = ['customer_first_name', 'customer_last_name', 'customer_phone', 'email', 'language'];
@@ -546,7 +550,7 @@
           show('bad', 'No lead id', NO_LEAD_ID);
           return;
         }
-        if (wantDossier && payload.property_type === 'house' && !payload.land_area) {
+        if (wantDossier && !payload.ph_dossier_id && payload.property_type === 'house' && !payload.land_area) {
           show('bad', 'Plot area missing',
                '<p style="margin:0">A house needs the plot area in m2. PriceHubble refuses the dossier without it.</p>');
           document.getElementById('land').focus();
